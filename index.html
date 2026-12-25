@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="Lnw8Z5twouNqDtwghFXCRU3gLW26wHFORVLPlVorhg8">
+<title>Webora | Création de sites web modernes</title>
+<meta name="description" content="Webora crée des sites web modernes, professionnels et adaptés aux mobiles.">
+<meta name="theme-color" content="#080b18">
+
+<style>
+:root {
+  --bg:#080b18;
+  --surface:#11172b;
+  --surface2:#171f38;
+  --text:#f5f7ff;
+  --muted:#aab4cc;
+  --cyan:#36d9f5;
+  --purple:#9670ff;
+  --border:rgba(255,255,255,.1);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+.container {
+  width:min(1100px,90%);
+  margin:auto;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:#080b18;
+  border-bottom:1px solid var(--border);
+}
+
+nav {
+  min-height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  position:relative;
+}
+
+.logo {
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:-1px;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.nav-links a {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.nav-links a:hover {
+  color:var(--cyan);
+}
+
+.nav-actions {
+  display:flex;
+  gap:9px;
+}
+
+.lang-btn,.menu-btn {
+  background:var(--surface2);
+  color:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:9px 12px;
+  cursor:pointer;
+}
+
+.menu-btn {
+  display:none;
+  font-size:20px;
+}
+
+.btn {
+  display:inline-block;
+  padding:13px 22px;
+  border-radius:10px;
+  font-weight:bold;
+  background:linear-gradient(110deg,var(--cyan),var(--purple));
+  color:#080b18;
+  transition:.2s;
+  border:none;
+  cursor:pointer;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+}
+
+.btn-outline {
+  background:transparent;
+  color:white;
+  border:1px solid var(--border);
+}
+
+section {
+  padding:80px 0;
+}
+
+.hero {
+  min-height:560px;
+  display:flex;
+  align-items:center;
+  background:
+    radial-gradient(circle at 80% 30%,rgba(150,112,255,.17),transparent 35%),
+    radial-gradient(circle at 15% 75%,rgba(54,217,245,.12),transparent 35%);
+}
+
+.hero-content {
+  max-width:760px;
+}
+
+.tag {
+  display:inline-block;
+  padding:7px 13px;
+  border-radius:30px;
+  background:rgba(54,217,245,.1);
+  border:1px solid rgba(54,217,245,.25);
+  color:var(--cyan);
+  font-size:13px;
+  margin-bottom:22px;
+}
+
+h1 {
+  font-size:clamp(40px,7vw,72px);
+  line-height:1.08;
+  letter-spacing:-2px;
+  margin-bottom:22px;
+}
+
+.gradient {
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p {
+  max-width:620px;
+  color:var(--muted);
+  font-size:18px;
+  margin-bottom:30px;
+}
+
+.hero-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:13px;
+}
+
+.section-heading {
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 45px;
+}
+
+.section-heading h2 {
+  font-size:clamp(29px,5vw,43px);
+  margin-bottom:12px;
+}
+
+.section-heading p {
+  color:var(--muted);
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:27px;
+  transition:.25s;
+}
+
+.card:hover {
+  transform:translateY(-5px);
+  border-color:rgba(54,217,245,.4);
+}
+
+.card-icon {
+  font-size:30px;
+  margin-bottom:15px;
+}
+
+.card h3 {
+  margin-bottom:10px;
+  font-size:20px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.portfolio-card {
+  overflow:hidden;
+  padding:0;
+}
+
+.portfolio-preview {
+  height:185px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.nova-preview {
+  background:linear-gradient(135deg,#17142d,#7351d9);
+}
+
+.blades-preview {
+  background:linear-gradient(135deg,#101a24,#168c9e);
+}
+
+.pulse-preview {
+  background:linear-gradient(135deg,#241329,#d34c89);
+}
+
+.portfolio-info {
+  padding:23px;
+}
+
+.portfolio-info p {
+  margin-bottom:17px;
+}
+
+.text-link {
+  color:var(--cyan);
+  font-weight:bold;
+}
+
+.notice {
+  margin-top:25px;
+  padding:17px;
+  border-radius:12px;
+  background:rgba(150,112,255,.1);
+  border:1px solid rgba(150,112,255,.25);
+  color:#d7ccff;
+  font-size:14px;
+  text-align:center;
+}
+
+.about-box {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+}
+
+.about-visual {
+  min-height:280px;
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:55px;
+  font-weight:900;
+  background:linear-gradient(135deg,rgba(54,217,245,.15),rgba(150,112,255,.2));
+  border:1px solid var(--border);
+}
+
+.about-text h2 {
+  font-size:35px;
+  margin-bottom:18px;
+}
+
+.about-text p {
+  color:var(--muted);
+  margin-bottom:15px;
+}
+
+.price-card {
+  text-align:center;
+}
+
+.price {
+  font-size:36px;
+  font-weight:900;
+  margin:15px 0;
+}
+
+.price-card ul {
+  list-style:none;
+  text-align:left;
+  margin:20px 0;
+}
+
+.price-card li {
+  color:var(--muted);
+  padding:7px 0;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+}
+
+.price-card .btn {
+  margin-top:10px;
+}
+
+.featured {
+  border-color:rgba(54,217,245,.5);
+  box-shadow:0 0 25px rgba(54,217,245,.08);
+}
+
+.payment-card {
+  max-width:650px;
+  margin:auto;
+  text-align:center;
+  background:var(--surface);
+  border:1px solid rgba(54,217,245,.3);
+  border-radius:18px;
+  padding:35px 25px;
+}
+
+.payment-icon {
+  font-size:42px;
+  margin-bottom:12px;
+}
+
+.payment-card h3 {
+  font-size:24px;
+  margin-bottom:10px;
+}
+
+.payment-card p {
+  color:var(--muted);
+  margin-bottom:12px;
+}
+
+.payment-card span {
+  font-size:13px;
+  color:var(--cyan);
+}
+
+.faq-list {
+  max-width:800px;
+  margin:auto;
+}
+
+details {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:12px;
+  padding:18px 20px;
+}
+
+summary {
+  cursor:pointer;
+  font-weight:bold;
+}
+
+details p {
+  color:var(--muted);
+  margin-top:13px;
+  font-size:14px;
+}
+
+.contact-box {
+  text-align:center;
+  padding:55px 25px;
+  border-radius:22px;
+  background:linear-gradient(120deg,rgba(54,217,245,.12),rgba(150,112,255,.15));
+  border:1px solid var(--border);
+}
+
+.contact-box h2 {
+  font-size:clamp(28px,5vw,42px);
+  margin-bottom:15px;
+}
+
+.contact-box p {
+  color:var(--muted);
+  margin-bottom:25px;
+}
+
+footer {
+  border-top:1px solid var(--border);
+  padding:30px 0;
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+}
+
+@media(max-width:850px) {
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:75px;
+    left:0;
+    width:100%;
+    padding:22px 5%;
+    background:#10162a;
+    flex-direction:column;
+    align-items:flex-start;
+    border-bottom:1px solid var(--border);
+  }
+
+  .nav-links.active {
+    display:flex;
+  }
+
+  .menu-btn {
+    display:block;
+  }
+
+  .cards {
+    grid-template-columns:1fr;
+  }
+
+  .about-box {
+    grid-template-columns:1fr;
+  }
+
+  section {
+    padding:65px 0;
+  }
+
+  .hero {
+    min-height:520px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo">WEBORA.</a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home" data-fr="Accueil" data-en="Home">Accueil</a>
+        <a href="#services" data-fr="Services" data-en="Services">Services</a>
+        <a href="#portfolio" data-fr="Portfolio" data-en="Portfolio">Portfolio</a>
+        <a href="#about" data-fr="À propos" data-en="About">À propos</a>
+        <a href="#pricing" data-fr="Tarifs" data-en="Pricing">Tarifs</a>
+        <a href="#payment" data-fr="Paiement" data-en="Payment">Paiement</a>
+        <a href="#faq" data-fr="FAQ" data-en="FAQ">FAQ</a>
+        <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langBtn" type="button">EN</button>
+        <button class="menu-btn" id="menuBtn" type="button"
+          aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <span class="tag" data-fr="Créativité · Technologie · Résultats" data-en="Creativity · Technology · Results">
+        Créativité · Technologie · Résultats
+      </span>
+
+      <h1 data-fr="Votre présence en ligne, <span class='gradient'>notre priorité.</span>"
+          data-en="Your online presence, <span class='gradient'>our priority.</span>">
+        Votre présence en ligne,
+        <span class="gradient">notre priorité.</span>
+      </h1>
+
+      <p data-fr="Nous créons des sites web modernes, élégants et adaptés à vos besoins. Donnez à votre projet une présence en ligne qui fait la différence."
+         data-en="We create modern, elegant websites tailored to your needs. Give your project an online presence that makes a difference.">
+        Nous créons des sites web modernes, élégants et adaptés à vos besoins. Donnez à votre projet une présence en ligne qui fait la différence.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="devis.html" class="btn" data-fr="Demander un devis" data-en="Request a quote">Demander un devis</a>
+        <a href="#portfolio" class="btn btn-outline" data-fr="Voir nos projets" data-en="Explore our work">Voir nos projets</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-fr="Nos services" data-en="Our services">Nos services</h2>
+      <p data-fr="Des solutions web pensées pour développer votre présence numérique."
+         data-en="Web solutions designed to grow your digital presence.">
+        Des solutions web pensées pour développer votre présence numérique.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon">💻</div>
+        <h3 data-fr="Création de sites web" data-en="Website creation">Création de sites web</h3>
+        <p data-fr="Des sites modernes et professionnels adaptés à votre activité et à votre identité."
+           data-en="Modern and professional websites tailored to your business and identity.">
+          Des sites modernes et professionnels adaptés à votre activité et à votre identité.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">📱</div>
+        <h3 data-fr="Design responsive" data-en="Responsive design">Design responsive</h3>
+        <p data-fr="Une expérience agréable sur téléphone, tablette et ordinateur."
+           data-en="A smooth experience on phones, tablets and computers.">
+          Une expérience agréable sur téléphone, tablette et ordinateur.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🚀</div>
+        <h3 data-fr="Amélioration web" data-en="Website improvement">Amélioration web</h3>
+        <p data-fr="Amélioration de la présentation, de la navigation et de l'expérience utilisateur."
+           data-en="Improve presentation, navigation and user experience.">
+          Amélioration de la présentation, de la navigation et de l'expérience utilisateur.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-fr="Nos projets" data-en="Our portfolio">Nos projets</h2>
+      <p data-fr="Découvrez quelques exemples de concepts de sites web imaginés par Webora."
+         data-en="Explore a few website concepts created by Webora.">
+        Découvrez quelques exemples de concepts de sites web imaginés par Webora.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card portfolio-card">
+        <div class="portfolio-preview nova-preview">NOVA</div>
+        <div class="portfolio-info">
+          <h3>Nova Restaurant</h3>
+          <p data-fr="Un concept de site élégant pour un restaurant moderne."
+             data-en="An elegant website concept for a modern restaurant.">
+            Un concept de site élégant pour un restaurant moderne.
+          </p>
+          <a class="text-link" href="nova.html" data-fr="Voir le projet →" data-en="View project →">Voir le projet →</a>
+        </div>
+      </article>
+
+      <article class="card portfolio-card">
+        <div class="portfolio-preview blades-preview">BLADES</div>
+        <div class="portfolio-info">
+          <h3>Blades Studio</h3>
+          <p data-fr="Un concept de site dynamique pour un salon de coiffure."
+             data-en="A dynamic website concept for a barbershop.">
+            Un concept de site dynamique pour un salon de coiffure.
+          </p>
+          <a class="text-link" href="blades.html" data-fr="Voir le projet →" data-en="View project →">Voir le projet →</a>
+        </div>
+      </article>
+
+      <article class="card portfolio-card">
+        <div class="portfolio-preview pulse-preview">PULSE</div>
+        <div class="portfolio-info">
+          <h3>Pulse Fitness</h3>
+          <p data-fr="Un concept de site énergique pour une salle de sport."
+             data-en="An energetic website concept for a fitness center.">
+            Un concept de site énergique pour une salle de sport.
+          </p>
+          <a class="text-link" href="pulse.html" data-fr="Voir le projet →" data-en="View project →">Voir le projet →</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="notice" data-fr="ℹ️ Les projets présentés sont des exemples fictifs créés à des fins de démonstration. Ils ne représentent pas de véritables entreprises."
+         data-en="ℹ️ The projects shown are fictional examples created for demonstration purposes. They do not represent real businesses.">
+      ℹ️ Les projets présentés sont des exemples fictifs créés à des fins de démonstration. Ils ne représentent pas de véritables entreprises.
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-box">
+      <div class="about-visual">WEBORA.</div>
+
+      <div class="about-text">
+        <h2 data-fr="À propos de Webora" data-en="About Webora">À propos de Webora</h2>
+        <p data-fr="Webora est un projet indépendant de création web qui a pour objectif de rendre les sites modernes plus accessibles."
+           data-en="Webora is an independent web creation project focused on making modern websites more accessible.">
+          Webora est un projet indépendant de création web qui a pour objectif de rendre les sites modernes plus accessibles.
+        </p>
+        <p data-fr="Notre approche repose sur un design soigné, une navigation simple et une expérience adaptée à tous les écrans."
+           data-en="Our approach focuses on thoughtful design, simple navigation and an experience that works across devices.">
+          Notre approche repose sur un design soigné, une navigation simple et une expérience adaptée à tous les écrans.
+        </p>
+        <p data-fr="Chaque projet commence par comprendre vos besoins et vos objectifs."
+           data-en="Every project starts by understanding your needs and goals.">
+          Chaque projet commence par comprendre vos besoins et vos objectifs.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-fr="Nos offres et tarifs" data-en="Our packages and pricing">Nos offres et tarifs</h2>
+      <p data-fr="Des tarifs de lancement accessibles, adaptés à vos besoins."
+         data-en="Affordable launch prices tailored to your needs.">
+        Des tarifs de lancement accessibles, adaptés à vos besoins.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card price-card">
+        <h3>Starter</h3>
+        <div class="price">$49</div>
+        <p data-fr="Idéal pour démarrer en ligne." data-en="Perfect to get started online.">Idéal pour démarrer en ligne.</p>
+        <ul>
+          <li data-fr="Site vitrine d'une page" data-en="One-page showcase website">Site vitrine d'une page</li>
+          <li data-fr="Design adapté aux mobiles" data-en="Mobile-friendly design">Design adapté aux mobiles</li>
+          <li data-fr="Présentation des services" data-en="Service presentation">Présentation des services</li>
+          <li data-fr="Bouton de contact" data-en="Contact button">Bouton de contact</li>
+        </ul>
+        <a href="devis.html" class="btn" data-fr="Choisir Starter" data-en="Choose Starter">Choisir Starter</a>
+      </article>
+
+      <article class="card price-card featured">
+        <h3>Business</h3>
+        <div class="price">$99</div>
+        <p data-fr="Pour présenter votre activité." data-en="For presenting your business.">Pour présenter votre activité.</p>
+        <ul>
+          <li data-fr="Jusqu'à 5 pages" data-en="Up to 5 pages">Jusqu'à 5 pages</li>
+          <li data-fr="Design personnalisé" data-en="Custom design">Design personnalisé</li>
+          <li data-fr="Formulaire de contact" data-en="Contact form">Formulaire de contact</li>
+          <li data-fr="SEO de base" data-en="Basic SEO">SEO de base</li>
+          <li data-fr="Liens vers les réseaux sociaux" data-en="Social media links">Liens vers les réseaux sociaux</li>
+        </ul>
+        <a href="devis.html" class="btn" data-fr="Choisir Business" data-en="Choose Business">Choisir Business</a>
+      </article>
+
+      <article class="card price-card">
+        <h3>Premium</h3>
+        <div class="price" data-fr="Dès $199" data-en="From $199">Dès $199</div>
+        <p data-fr="Pour un projet plus complet." data-en="For a more complete project.">Pour un projet plus complet.</p>
+        <ul>
+          <li data-fr="Site multi-pages personnalisé" data-en="Custom multi-page website">Site multi-pages personnalisé</li>
+          <li data-fr="Design avancé" data-en="Advanced design">Design avancé</li>
+          <li data-fr="Fonctionnalités sur mesure" data-en="Custom features">Fonctionnalités sur mesure</li>
+          <li data-fr="SEO de base" data-en="Basic SEO">SEO de base</li>
+        </ul>
+        <a href="devis.html" class="btn" data-fr="Choisir Premium" data-en="Choose Premium">Choisir Premium</a>
+      </article>
+    </div>
+
+    <div class="notice" data-fr="Les tarifs sont indicatifs et peuvent varier selon la complexité du projet. Le domaine et l'hébergement peuvent entraîner des frais supplémentaires, précisés dans le devis."
+         data-en="Prices are indicative and may vary depending on project complexity. Domain and hosting may involve additional costs, specified in the quote.">
+      Les tarifs sont indicatifs et peuvent varier selon la complexité du projet. Le domaine et l'hébergement peuvent entraîner des frais supplémentaires, précisés dans le devis.
+    </div>
+  </div>
+</section>
+
+<section id="payment">
+  <div class="container">
+    <div class="section-heading">
+      <h2 data-fr="Paiement" data-en="Payment">Paiement</h2>
+      <p data-fr="Les modalités sont confirmées avec vous avant le début du projet."
+         data-en="Payment arrangements are confirmed with you before the project begins.">
+        Les modalités sont confirmées avec vous avant le début du projet.
+      </p>
+    </div>
+
+    <div class="payment-card">
+      <div class="payment-icon">💳</div>
+      <h3>Whish Money</h3>
+      <p data-fr="Le paiement via Whish est disponible sur demande après validation du devis. Les informations de paiement sont communiquées en privé."
+         data-en="Payment through Whish is available on request after the quote is approved. Payment details are shared privately.">
+        Le paiement via Whish est disponible sur demande après validation du devis. Les informations de paiement sont communiquées en privé.
+      </p>
+      <span data-fr="Les modalités de paiement sont convenues avant le démarrage."
+            data-en="Payment 
