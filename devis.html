@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demander un devis | Webora</title>
+<style>
+:root{
+ --bg:#090b16;
+ --panel:#111629;
+ --purple:#8b5cf6;
+ --cyan:#22d3ee;
+ --white:#f5f7ff;
+ --muted:#aab2c8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--white);
+ line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(850px,92%);margin:auto}
+header{
+ padding:20px 0;
+ border-bottom:1px solid #ffffff18;
+ background:#090b16;
+}
+nav{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{
+ font-size:27px;
+ font-weight:900;
+ letter-spacing:1px;
+ background:linear-gradient(90deg,var(--purple),var(--cyan));
+ background-clip:text;
+ color:transparent;
+}
+.back{color:var(--cyan);font-size:14px}
+.hero{
+ text-align:center;
+ padding:65px 15px 35px;
+}
+.tag{
+ color:var(--cyan);
+ font-size:12px;
+ letter-spacing:2px;
+}
+h1{
+ font-size:clamp(34px,6vw,52px);
+ margin:12px 0;
+}
+.gradient{
+ background:linear-gradient(90deg,var(--purple),var(--cyan));
+ background-clip:text;
+ color:transparent;
+}
+.hero p{color:var(--muted);max-width:600px;margin:auto}
+.form-box{
+ background:var(--panel);
+ border:1px solid #ffffff18;
+ border-radius:18px;
+ padding:30px;
+ margin-bottom:70px;
+}
+.form-box h2{font-size:23px;margin-bottom:5px}
+.intro{color:var(--muted);font-size:14px;margin-bottom:25px}
+label{
+ display:block;
+ font-size:14px;
+ font-weight:bold;
+ margin:15px 0 6px;
+}
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ background:#090d1b;
+ color:white;
+ border:1px solid #ffffff25;
+ border-radius:9px;
+ font:inherit;
+ outline:none;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--cyan);
+}
+textarea{min-height:130px;resize:vertical}
+.row{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+button{
+ width:100%;
+ margin-top:24px;
+ padding:15px;
+ border:0;
+ border-radius:10px;
+ background:linear-gradient(100deg,var(--purple),#536dfe);
+ color:white;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
+}
+button:hover{opacity:.9}
+.note{
+ color:var(--muted);
+ font-size:12px;
+ margin-top:15px;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ border-top:1px solid #ffffff15;
+ color:var(--muted);
+ font-size:13px;
+}
+@media(max-width:600px){
+ .row{grid-template-columns:1fr}
+ .form-box{padding:20px}
+ nav{gap:10px}
+ .back{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container">
+  <nav>
+   <a class="logo" href="index.html">WEBORA.</a>
+   <a class="back" href="index.html">← Retour au site</a>
+  </nav>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="container">
+  <span class="tag">VOTRE PROJET COMMENCE ICI</span>
+  <h1>Parlons de votre <span class="gradient">projet.</span></h1>
+  <p>
+   Décrivez-nous votre idée. Nous étudierons votre demande
+   afin de vous proposer une solution adaptée à vos besoins.
+  </p>
+ </div>
+</section>
+
+<main class="container">
+ <div class="form-box">
+  <h2>Demande de devis</h2>
+  <p class="intro">Les champs marqués d'un astérisque sont obligatoires.</p>
+
+  <form id="quoteForm">
+
+   <div class="row">
+    <div>
+     <label for="name">Nom complet *</label>
+     <input id="name" required placeholder="Votre nom">
+    </div>
+    <div>
+     <label for="email">Adresse e-mail *</label>
+     <input id="email" type="email" required placeholder="vous@exemple.com">
+    </div>
+   </div>
+
+   <div class="row">
+    <div>
+     <label for="business">Nom de votre entreprise ou projet</label>
+     <input id="business" placeholder="Nom de votre activité">
+    </div>
+    <div>
+     <label for="country">Pays *</label>
+     <input id="country" required placeholder="Votre pays">
+    </div>
+   </div>
+
+   <label for="type">Quel type de site souhaitez-vous ? *</label>
+   <select id="type" required>
+    <option value="">Sélectionnez une option</option>
+    <option>Site vitrine</option>
+    <option>Site professionnel multipage</option>
+    <option>Portfolio personnel</option>
+    <option>Site pour restaurant</option>
+    <option>Site pour commerce</option>
+    <option>Refonte d'un site existant</option>
+    <option>Autre projet</option>
+   </select>
+
+   <label for="budget">Budget approximatif *</label>
+   <select id="budget" required>
+    <option value="">Sélectionnez votre budget</option>
+    <option>Moins de 100 $</option>
+    <option>100 $ – 250 $</option>
+    <option>250 $ – 500 $</option>
+    <option>500 $ – 1 000 $</option>
+    <option>Plus de 1 000 $</option>
+    <option>Je ne sais pas encore</option>
+   </select>
+
+   <label for="deadline">Quand souhaitez-vous lancer votre site ?</label>
+   <select id="deadline">
+    <option>Le plus rapidement possible</option>
+    <option>Dans les 2 à 4 semaines</option>
+    <option>Dans les 1 à 3 mois</option>
+    <option>Je suis encore en réflexion</option>
+   </select>
+
+   <label for="reference">Avez-vous déjà un site web ?</label>
+   <input id="reference" placeholder="Lien de votre site (facultatif)">
+
+   <label for="description">Décrivez votre projet *</label>
+   <textarea id="description" required
+    placeholder="Quel est votre projet ? Quelles fonctionnalités souhaitez-vous ? Quel style aimez-vous ?"></textarea>
+
+   <button type="submit">Envoyer ma demande →</button>
+
+   <p class="note">
+    En cliquant sur le bouton, votre application e-mail s'ouvrira
+    avec les informations de votre demande. Aucun message n'est
+    envoyé automatiquement depuis cette page.
+   </p>
+  </form>
+ </div>
+</main>
+
+<footer>
+ © <span id="year"></span> Webora — Web Design Studio
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+
+document.getElementById("quoteForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const fields = [
+  ["Nom", "name"],
+  ["E-mail", "email"],
+  ["Entreprise / Projet", "business"],
+  ["Pays", "country"],
+  ["Type de site", "type"],
+  ["Budget", "budget"],
+  ["Délai", "deadline"],
+  ["Site existant", "reference"],
+  ["Description", "description"]
+ ];
+
+ let message = "NOUVELLE DEMANDE DE DEVIS WEBORA\n\n";
+
+ fields.forEach(([label,id])=>{
+  message += label + " : " +
+   (document.getElementById(id).value || "Non renseigné") +
+   "\n\n";
+ });
+
+ const subject = encodeURIComponent("Nouvelle demande de devis - Webora");
+ const body = encodeURIComponent(message);
+
+ window.location.href =
+  "mailto:hello@webora.studio?subject=" + subject + "&body=" + body;
+});
+</script>
+
+</body>
+</html>
